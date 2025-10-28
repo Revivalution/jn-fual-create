@@ -57,6 +57,10 @@ export const JobNimbus = (apiKey?: string, actorEmail?: string) => ({
   async createJob(body: JobCreate) {
     const params = actorEmail ? { actor: actorEmail } : {};
     return (await jnClient(apiKey).post('/jobs', body, { params })).data;
+  },
+  async createActivity(body: any) {
+    const params = actorEmail ? { actor: actorEmail } : {};
+    return (await jnClient(apiKey).post('/activities', body, { params })).data;
   }
 });
 

@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { health } from './routes/health.js';
 import { dualCreate } from './routes/dualCreate.js';
+import { activity } from './routes/activity.js';
 import { log } from './libs/logger.js';
 
 export const app = express();
@@ -19,6 +20,7 @@ app.use((req, _res, next) => {
 
 app.use(health);
 app.use(dualCreate);
+app.use(activity);
 
 // Basic error handler
 app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
